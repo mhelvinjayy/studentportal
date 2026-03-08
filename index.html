@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADEi University Registration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page__header">
+      <h1>ADEi University Student Registration</h1>
+      <p class="lead">Complete the form below to register your personal, academic, and enrollment details.</p>
+    </header>
+
+    <form class="registration-form" id="registrationForm" novalidate>
+      <!-- Personal Information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="grid personal-info">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" required autocomplete="given-name" />
+
+          <label for="middleName">Middle Name</label>
+          <input type="text" id="middleName" name="middleName" autocomplete="additional-name" />
+
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" required autocomplete="family-name" />
+
+          <label for="suffix">Suffix</label>
+          <input type="text" id="suffix" name="suffix" placeholder="Jr., Sr., III" autocomplete="honorific-suffix" />
+        </div>
+
+        <div class="grid personal-info">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required onkeydown="return false" />
+
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select...</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="non-binary">Non-binary</option>
+          </select>
+
+          <label for="nationality">Nationality</label>
+          <select id="nationality" name="nationality" required>
+            <option value="" disabled selected>Select...</option>
+            <option value="philippines">Philippines</option>
+            <option value="united-states">United States</option>
+            <option value="canada">Canada</option>
+            <option value="australia">Australia</option>
+            <option value="united-kingdom">United Kingdom</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label for="religion">Religion</label>
+          <input type="text" id="religion" name="religion" autocomplete="religion" />
+        </div>
+      </fieldset>
+
+      <!-- Contact Details -->
+      <fieldset>
+        <legend>Contact Details</legend>
+        <div class="grid contact">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required autocomplete="email" />
+
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" name="mobile" required placeholder="09XXXXXXXXX" autocomplete="tel" />
+
+          <label for="landline">Landline</label>
+          <input type="tel" id="landline" name="landline" placeholder="(02) XXXX-XXXX" autocomplete="tel" />
+
+          <label for="street">Street</label>
+          <input type="text" id="street" name="street" required autocomplete="street-address" />
+
+          <label for="barangay">Barangay</label>
+          <input type="text" id="barangay" name="barangay" required />
+
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" required />
+
+          <label for="province">Province</label>
+          <input type="text" id="province" name="province" required />
+
+          <label for="zipcode">Zip Code</label>
+          <input type="text" id="zipcode" name="zipcode" required pattern="\d{4,6}" title="4-6 digit postal code" />
+        </div>
+      </fieldset>
+
+      <!-- Academic History -->
+      <fieldset>
+        <legend>Academic History</legend>
+        <h3>Grade School</h3>
+        <div class="grid academic">
+          <label for="gsName">School Name</label>
+          <input type="text" id="gsName" name="gsName" required />
+
+          <label for="gsYear">Year Graduated</label>
+          <input type="number" id="gsYear" name="gsYear" min="1900" max="2026" required />
+
+          <label for="gsAddress">School Address</label>
+          <input type="text" id="gsAddress" name="gsAddress" required />
+        </div>
+
+        <h3>Junior High School</h3>
+        <div class="grid academic">
+          <label for="jhsName">School Name</label>
+          <input type="text" id="jhsName" name="jhsName" required />
+
+          <label for="jhsYear">Year Graduated</label>
+          <input type="number" id="jhsYear" name="jhsYear" min="1900" max="2026" required />
+
+          <label for="jhsAddress">School Address</label>
+          <input type="text" id="jhsAddress" name="jhsAddress" required />
+        </div>
+
+        <h3>Senior High School</h3>
+        <div class="grid academic">
+          <label for="shsName">School Name</label>
+          <input type="text" id="shsName" name="shsName" required />
+
+          <label for="shsYear">Year Graduated</label>
+          <input type="number" id="shsYear" name="shsYear" min="1900" max="2026" required />
+
+          <label for="shsAverage">Grade Average</label>
+          <input type="number" id="shsAverage" name="shsAverage" step="0.01" min="60" max="100" required />
+
+          <label for="shsAddress">School Address</label>
+          <input type="text" id="shsAddress" name="shsAddress" required />
+        </div>
+      </fieldset>
+
+      <!-- Enrollment Choices -->
+      <fieldset>
+        <legend>Enrollment Choices</legend>
+
+        <div class="grid choices">
+          <div class="choice-group">
+            <h3>Academic Level</h3>
+            <label><input type="radio" name="level" value="undergraduate" required /> Undergraduate</label>
+            <label><input type="radio" name="level" value="graduate" /> Graduate</label>
+          </div>
+
+          <div class="choice-group">
+            <h3>Semester</h3>
+            <label><input type="radio" name="semester" value="sem1" required /> Semester 1</label>
+            <label><input type="radio" name="semester" value="sem2" /> Semester 2</label>
+            <label><input type="radio" name="semester" value="summer" /> Summer</label>
+          </div>
+
+          <div class="choice-group">
+            <h3>Campus</h3>
+            <label><input type="radio" name="campus" value="manila" required /> Manila</label>
+            <label><input type="radio" name="campus" value="quezon-city" /> Quezon City</label>
+          </div>
+
+          <label for="department">College Department</label>
+          <select id="department" name="department" required>
+            <option value="" disabled selected>Select Department</option>
+            <option value="engineering">College of Engineering and Architecture</option>
+            <option value="computer-studies">College of Computer Studies</option>
+            <option value="business">College of Business Education</option>
+            <option value="arts">College of Arts</option>
+            <option value="grad-doctorate">Graduate (Doctorate)</option>
+            <option value="grad-masters">Graduate (Master's)</option>
+          </select>
+
+          <label for="program">Degree Program</label>
+          <select id="program" name="program" required>
+            <option value="" disabled selected>Select Program</option>
+            <optgroup label="College of Engineering and Architecture">
+              <option value="bs-architecture">BS Architecture</option>
+              <option value="bs-chemical-engineering">BS Chemical Engineering</option>
+              <option value="bs-civil-engineering">BS Civil Engineering</option>
+              <option value="bs-computer-engineering">BS Computer Engineering</option>
+              <option value="bs-electrical-engineering">BS Electrical Engineering</option>
+              <option value="bs-electronics-engineering">BS Electronics Engineering</option>
+              <option value="bs-industrial-engineering">BS Industrial Engineering</option>
+              <option value="bs-mechanical-engineering">BS Mechanical Engineering</option>
+            </optgroup>
+            <optgroup label="College of Computer Studies">
+              <option value="bs-computer-science">BS Computer Science</option>
+              <option value="bs-data-science">BS Data Science and Analytics</option>
+              <option value="bs-entertainment-multimedia">BS Entertainment and Multimedia Computing</option>
+              <option value="bs-information-technology">BS Information Technology</option>
+            </optgroup>
+            <optgroup label="College of Business Education">
+              <option value="bs-accountancy">BS Accountancy</option>
+              <option value="bs-ais">BS Accounting Information System</option>
+              <option value="bs-ba-fm">BS Business Administration - Financial Management</option>
+              <option value="bs-ba-hrm">BS Business Administration - Human Resource Management</option>
+              <option value="bs-ba-llcm">BS Business Administration - Logistics and Supply Chain Management</option>
+              <option value="bs-ba-mm">BS Business Administration - Marketing Management</option>
+            </optgroup>
+            <optgroup label="College of Arts">
+              <option value="ba-english">Bachelor of Arts in English Language</option>
+              <option value="ba-political-science">Bachelor of Arts in Political Science</option>
+            </optgroup>
+            <optgroup label="Graduate Programs - Doctorate">
+              <option value="phd-it">Doctor in Information Technology</option>
+              <option value="de-comp-eng">Doctor of Engineering (Computer Engineering)</option>
+              <option value="phd-cs">Doctor of Philosophy in Computer Science</option>
+            </optgroup>
+            <optgroup label="Graduate Programs - Master's">
+              <option value="ms-is">Master in Information Systems</option>
+              <option value="ms-it">Master in Information Technology</option>
+              <option value="ms-lscm">Master in Logistics and Supply Chain Management</option>
+              <option value="me-civil">Master of Engineering (Civil Engineering)</option>
+              <option value="me-computer">Master of Engineering (Computer Engineering)</option>
+              <option value="me-electrical">Master of Engineering (Electrical Engineering)</option>
+              <option value="me-electronics">Master of Engineering (Electronics Engineering)</option>
+              <option value="me-industrial">Master of Engineering (Industrial Engineering)</option>
+              <option value="me-mechanical">Master of Engineering (Mechanical Engineering)</option>
+              <option value="ms-cs">Master of Science in Computer Science</option>
+            </optgroup>
+          </select>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Submit Registration</button>
+      </div>
+    </form>
+
+    <footer class="page__footer">
+      <p>All fields marked required must be completed before submission.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Ensure Date of Birth cannot be set in the future.
+    const dobInput = document.getElementById('dob');
+    if (dobInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dobInput.setAttribute('max', today);
+    }
+
+    // Basic form validation feedback
+    const form = document.getElementById('registrationForm');
+    form.addEventListener('submit', (event) => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        form.reportValidity();
+      }
+    });
+  </script>
+</body>
+</html>
